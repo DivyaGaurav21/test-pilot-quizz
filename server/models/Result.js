@@ -1,5 +1,40 @@
 const mongoose = require("mongoose");
 
+const questionReviewSchema = new mongoose.Schema(
+  {
+    questionId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Question",
+      required: true,
+    },
+    question: {
+      type: String,
+      required: true,
+    },
+    options: {
+      type: [String],
+      required: true,
+    },
+    submittedAnswer: {
+      type: String,
+      default: null,
+    },
+    correctAnswer: {
+      type: String,
+      required: true,
+    },
+    explanation: {
+      type: String,
+      default: "",
+    },
+    marks: {
+      type: Number,
+      required: true,
+    },
+  },
+  { _id: false },
+);
+
 const resultSchema = new mongoose.Schema(
   {
     userId: {
@@ -44,6 +79,10 @@ const resultSchema = new mongoose.Schema(
     timeTaken: {
       type: Number,
       required: true,
+    },
+    questionReview: {
+      type: [questionReviewSchema],
+      default: [],
     },
   },
   {

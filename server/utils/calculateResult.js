@@ -32,6 +32,7 @@ const calculateResult = (questions, submittedAnswers, timeTaken) => {
   let unanswered = 0;
   let score = 0;
   let totalMarks = 0;
+  const questionReview = [];
 
   questions.forEach((q) => {
     const questionId = q._id.toString();
@@ -39,13 +40,27 @@ const calculateResult = (questions, submittedAnswers, timeTaken) => {
     totalMarks += marks;
 
     const submitted = submittedAnswers ? submittedAnswers[questionId] : undefined;
+    const submittedAnswer =
+      submitted === undefined || submitted === null || submitted === ''
+        ? null
+        : submitted;
 
-    if (submitted === undefined || submitted === null || submitted === '') {
+    questionReview.push({
+      questionId: q._id,
+      question: q.question,
+      options: q.options,
+      submittedAnswer,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation || '',
+      marks,
+    });
+
+    if (submittedAnswer === null) {
       unanswered += 1;
       return;
     }
 
-    if (submitted === q.correctAnswer) {
+    if (submittedAnswer === q.correctAnswer) {
       correctAnswers += 1;
       score += marks;
     } else {
@@ -63,6 +78,7 @@ const calculateResult = (questions, submittedAnswers, timeTaken) => {
     unanswered,
     percentage: Math.round(percentage * 100) / 100,
     timeTaken,
+    questionReview,
   };
 };
 

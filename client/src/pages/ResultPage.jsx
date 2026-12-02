@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import api from "../services/api";
 import ResultSummary from "../components/exam/ResultSummary";
+import ResultQuestionReview from "../components/exam/ResultQuestionReview";
 import Loading from "../components/common/Loading";
 import ErrorMessage from "../components/common/ErrorMessage";
 
@@ -85,6 +86,7 @@ const ResultPage = () => {
             </div>
 
             <ResultSummary result={result} />
+            <ResultQuestionReview questions={result.questionReview || []} />
 
             <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
               <h2 className="font-semibold text-gray-900">Exam Details</h2>
